@@ -82,8 +82,8 @@ export const projects: Project[] = [
         title: "Doce Desejo · Encomendas",
         image: doceDesejoSite,
         description:
-            "Landing page para pedidos de bolos e doces personalizados, que não cabiam no site principal da loja. O pedido sai de um formulário próprio.",
-        tags: ["HTML", "CSS", "JavaScript"],
+            "Site para pedidos de bolos e doces personalizados, que não cabiam no site principal da loja. Tem cardápio com sacola de pedido, orçamento enviado pelo WhatsApp e um painel administrativo para editar produtos e fotos.",
+        tags: ["React", "Vite", "Firebase", "JavaScript", "CSS"],
         websiteURL: "https://docedesejoencomendas.netlify.app",
         codeURL: "https://github.com/LucasHL7/doceDesejo",
     },
