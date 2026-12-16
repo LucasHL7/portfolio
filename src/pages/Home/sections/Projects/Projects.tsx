@@ -1,4 +1,6 @@
-import { Box, Link, Stack, styled, Typography } from "@mui/material";
+import { useState } from "react";
+import { Box, Dialog, IconButton, Link, Stack, styled, Typography } from "@mui/material";
+import CloseIcon from "@mui/icons-material/Close";
 import ArrowOutwardIcon from "@mui/icons-material/ArrowOutward";
 import GitHubIcon from "@mui/icons-material/GitHub";
 import Section from "../../../../components/Section/Section";
@@ -15,7 +17,20 @@ const Thumb = styled("img")(({ theme }) => ({
     backgroundColor: theme.palette.background.paper,
 }));
 
+const ThumbButton = styled("button")(({ theme }) => ({
+    display: "block",
+    width: "100%",
+    padding: 0,
+    border: 0,
+    background: "none",
+    cursor: "zoom-in",
+    borderRadius: 4,
+    "&:focus-visible": { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 2 },
+}));
+
 const Projects = () => {
+    const [selected, setSelected] = useState<{ src: string; alt: string } | null>(null);
+
     return (
         <Section id="projects" title="Projetos">
             <Stack component="ul" spacing={6} sx={{ listStyle: "none", m: 0, p: 0 }}>
@@ -28,7 +43,15 @@ const Projects = () => {
                             gap={{ xs: 2, sm: 3 }}
                         >
                             <Box order={{ xs: 2, sm: 1 }}>
-                                <Thumb src={project.image} alt={`Captura de tela do projeto ${project.title}`} loading="lazy" />
+                                <ThumbButton
+                                    type="button"
+                                    aria-label={`Ampliar captura de tela do projeto ${project.title}`}
+                                    onClick={() =>
+                                        setSelected({ src: project.image, alt: `Captura de tela do projeto ${project.title}` })
+                                    }
+                                >
+                                    <Thumb src={project.image} alt={`Captura de tela do projeto ${project.title}`} loading="lazy" />
+                                </ThumbButton>
                             </Box>
                             <Box order={{ xs: 1, sm: 2 }}>
                                 <Typography component="h3" fontWeight={600} color="text.primary">
@@ -83,6 +106,17 @@ const Projects = () => {
             >
                 Mais projetos no GitHub <ArrowOutwardIcon fontSize="small" />
             </Link>
+
+            <Dialog open={selected !== null} onClose={() => setSelected(null)} maxWidth="lg" fullWidth>
+                <IconButton
+                    aria-label="Fechar imagem"
+                    onClick={() => setSelected(null)}
+                    sx={{ position: "absolute", top: 8, right: 8, bgcolor: "background.paper", "&:hover": { bgcolor: "background.paper" } }}
+                >
+                    <CloseIcon />
+                </IconButton>
+                {selected && <Box component="img" src={selected.src} alt={selected.alt} sx={{ display: "block", width: "100%", height: "auto" }} />}
+            </Dialog>
         </Section>
     );
 };
