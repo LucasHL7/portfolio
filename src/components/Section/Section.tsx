@@ -18,15 +18,21 @@ const Heading = styled(Box)(({ theme }) => ({
 interface SectionProps {
     id: string;
     title: string;
+    hint?: string;
     children: ReactNode;
 }
 
-const Section = ({ id, title, children }: SectionProps) => (
+const Section = ({ id, title, hint, children }: SectionProps) => (
     <Wrapper id={id} aria-labelledby={`${id}-title`}>
-        <Heading>
+        <Heading sx={hint ? { display: "flex", alignItems: "baseline", flexWrap: "wrap", columnGap: 2 } : undefined}>
             <Typography id={`${id}-title`} component="h2" variant="subtitle1" sx={{ fontFamily: "\"SUSE Mono\", monospace", fontWeight: 600, color: "text.primary" }}>
                 {title}
             </Typography>
+            {hint && (
+                <Typography component="span" variant="body2" color="text.secondary">
+                    {hint}
+                </Typography>
+            )}
         </Heading>
         {children}
     </Wrapper>

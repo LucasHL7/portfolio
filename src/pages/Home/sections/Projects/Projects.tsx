@@ -32,7 +32,7 @@ const Projects = () => {
     const [selected, setSelected] = useState<{ src: string; alt: string } | null>(null);
 
     return (
-        <Section id="projects" title="Projetos">
+        <Section id="projects" title="Projetos" hint="(clique na imagem para ampliar)">
             <Stack component="ul" spacing={6} sx={{ listStyle: "none", m: 0, p: 0 }}>
                 {projects.map((project) => (
                     <li key={project.title}>
